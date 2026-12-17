@@ -1,0 +1,89 @@
+$ lake env lean --version
+Lean (version 4.28.0, x86_64-unknown-linux-gnu, commit 7e01a1bf5c70fc6167d49c345d3bf80596e9a79b, Release)
+$ lake build
+✔ [1995/2010] Built C19.Foundation (12s)
+✔ [1996/2010] Built C19.Geometry (6.9s)
+✔ [1997/2010] Built C19.Data (17s)
+✔ [1998/2010] Built C19.Upper (2.7s)
+✔ [1999/2010] Built C19.Small (3.4s)
+✔ [2000/2010] Built C19.Rules (60s)
+✔ [2001/2010] Built C19.Edges (5.5s)
+✔ [2002/2010] Built C19.Check (36s)
+✔ [2003/2010] Built C19.Profiles (3.2s)
+✔ [2004/2010] Built C19.Base (2.8s)
+✔ [2005/2010] Built C19.Plan (3.4s)
+✔ [2006/2010] Built C19.Compact (4.1s)
+✔ [2007/2010] Built C19.Refined (9.5s)
+✔ [2008/2010] Built C19.Bounds (3.1s)
+ℹ [2009/2010] Built C19 (7.8s)
+info: C19.lean:91:0: C19.lower_bound : 9.357270996126314 < ShannonBounds.shannonCapacity (SimpleGraph.cycleGraph 19)
+info: C19.lean:92:0: 'C19.start_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:93:0: 'C19.four_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:94:0: 'C19.four_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:95:0: 'C19.eight_letter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:96:0: 'C19.compact_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:97:0: 'C19.refined_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:98:0: 'C19.compact_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:99:0: 'C19.refined_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:100:0: 'C19.compact_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:101:0: 'C19.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:103:0: C19.stronger_decimal_bound :
+  9.357270996126314544430392848185 < ShannonBounds.shannonCapacity (SimpleGraph.cycleGraph 19)
+info: C19.lean:104:0: 'C19.base_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:105:0: 'C19.refined_residue' does not depend on any axioms
+info: C19.lean:106:0: 'C19.compact_residue' does not depend on any axioms
+info: C19.lean:107:0: 'C19.refined_interval30' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: C19.lean:108:0: 'C19.stronger_decimal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (2010 jobs).
+
+$ lake env lean -s65536 Comparison.lean
+C19.gap_of_prefix {z : ℕ} (hz : C19.prefixLo ≤ z ∧ z < C19.prefixHi) :
+  67859471556969666507071001e-30 < C19.refinedRate - ↑z ^ (1 / 14800) ∧
+    C19.refinedRate - ↑z ^ (1 / 14800) < 67859471556969666507071003e-30
+C19.rate_gap :
+  67859471556969666507071001e-30 < C19.refinedRate - C19.ahmedRate ∧
+    C19.refinedRate - C19.ahmedRate < 67859471556969666507071003e-30
+C19.beats_ahmed :
+  C19.ahmedRate + 67859471556969666507071001e-30 < ShannonBounds.shannonCapacity (SimpleGraph.cycleGraph 19)
+'C19.ahmed_residue' does not depend on any axioms
+'C19.ahmed_prefix' depends on axioms: [propext]
+'C19.prefix_interval30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C19.gap_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C19.rate_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C19.beats_ahmed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ python3 verify.py --link
+B removed 33 in 81 incidences. Added 30
+  Counts for multiplicities 1 through 5 (0, 22, 8, 2, 1)
+N removed 16 in 35 incidences. Added 10
+  Counts for multiplicities 1 through 5 (0, 13, 3, 0, 0)
+Five unions checked. {'B': 7663, 'N': 7660, 'A': 3, 'D': 3, 'H': 3, 'V': 3}
+Rule pair counts (115, 1082, 171)
+New profile
+14580 rate strictly between 9.357270873379093 and 9.357270873379094
+14372 rate strictly between 9.357270996126314544430392848185 and 9.357270996126314544430392848186
+Control using the BPZ weights on the same trees
+14580 rate strictly between 9.357184200118282 and 9.357184200118283
+14372 rate strictly between 9.357191038554393 and 9.357191038554394
+Uniform comparison from 30 leading digits
+Both endpoint powers and both gap endpoints verified.
+All three decimal files checked. Residues modulo 1000000007
+  compact 441524460 refined 847568781 Ahmed 188958459
+14800 rate strictly between 9.357203136654757574763885777183 and 9.357203136654757574763885777184
+The six input sets and three exact integers agree with the Lean sources.
+PASS
+
+$ python3 check_tables.py ../main.tex
+Matched 12 path vertices, 40 insertions, the deletion table and starting weights.
+Matched the five groups, separation on six labels and all 84 rule entries.
+Matched 81 indices, the recursion, the three layers and both terminals.
+Matched the decimal constants, prefix, residues and reference digest.
+PASS
+
+$ python3 check_source.py
+PASS. Reference SHA-256 7ea55856e04353c255391463f168a574fed17e6c1dea26503db9369a787b50ad
+All 14,373 digits match both m_A.txt and Comparison.lean. Length 14800, alphabet size 19.
+
+$ cc -std=c11 -Wall -Wextra -Werror -O2 cross_power.c -lgmp -o cross_power
+$ ./cross_power
+PASS. m^3700 > m_A^3593.
